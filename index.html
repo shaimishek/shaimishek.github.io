@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄色仓库huckc_独立影像资料库_仓库片单与放映档案</title>
+<meta name="description" content="黄色仓库huckc是一个聚焦独立影像与仓库放映的档案站，收录片单条目、放映档案、创作者访谈、规则说明与社区评论，适合独立影像爱好者查阅与比对。">
+<meta name="keywords" content="独立影像档案,仓库放映片单,短片策展,放映记录,影像资料库">
+<style>
+:root{
+  --ink:#1b1a17;
+  --ink-2:#3a3833;
+  --muted:#6f6a60;
+  --line:#e2ddd2;
+  --paper:#f7f4ec;
+  --panel:#fffdf7;
+  --band:#efe9db;
+  --brand:#c9a227;
+  --brand-2:#8a6d13;
+  --accent:#2f6b5f;
+  --accent-2:#b8503a;
+  --radius:10px;
+  --radius-s:6px;
+  --shadow:0 1px 2px rgba(27,26,23,.06),0 8px 24px rgba(27,26,23,.06);
+  --shadow-s:0 1px 2px rgba(27,26,23,.07);
+  --ann-h:38px;
+  --head-h:64px;
+  --max:1320px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--brand-2)}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700;letter-spacing:.01em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+
+/* ===== 吸顶公告条 + 页头 ===== */
+.sticky-wrap{position:sticky;top:0;z-index:60}
+.annbar{
+  height:var(--ann-h);
+  background:linear-gradient(90deg,#241f14,#3a3120 60%,#241f14);
+  color:#f2e7c9;
+  font-size:13px;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+.annbar .wrap{display:flex;align-items:center;gap:14px;width:100%}
+.annbar .tag{
+  flex:0 0 auto;background:var(--brand);color:#241f14;
+  font-weight:700;font-size:11px;letter-spacing:.08em;
+  padding:2px 8px;border-radius:3px;
+}
+.annbar .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e6dcc0}
+.annbar .txt b{color:#fff;font-weight:600}
+.annbar .more{margin-left:auto;flex:0 0 auto;color:#d8c894;font-size:12px;border-bottom:1px solid rgba(216,200,148,.4)}
+.annbar .more:hover{color:#fff;border-color:#fff}
+
+.site-head{
+  background:rgba(247,244,236,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  height:var(--head-h);
+}
+.site-head .wrap{display:flex;align-items:center;gap:22px;height:100%}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand-mark{width:36px;height:36px;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:.02em}
+.brand-sub{font-size:10.5px;color:var(--muted);letter-spacing:.22em;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:2px;flex:1 1 auto;overflow:hidden}
+.nav a{
+  padding:6px 11px;border-radius:var(--radius-s);
+  font-size:14px;color:var(--ink-2);white-space:nowrap;
+}
+.nav a:hover{background:var(--band);color:var(--brand-2)}
+.head-tools{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.search-mini{position:relative}
+.search-mini input{
+  width:170px;height:34px;padding:0 30px 0 12px;
+  border:1px solid var(--line);border-radius:20px;
+  background:var(--panel);font-size:13px;color:var(--ink);
+}
+.search-mini input::placeholder{color:#a49d8e}
+.search-mini .ico{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;pointer-events:none;color:var(--muted)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:34px;padding:0 14px;border-radius:20px;
+  border:1px solid transparent;cursor:pointer;
+  font-size:13px;font-weight:600;transition:.16s;
+  background:var(--brand);color:#221d10;
+}
+.btn:hover{background:#d8b53a;color:#221d10}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink-2)}
+.btn.ghost:hover{background:var(--band);color:var(--brand-2)}
+.nav-toggle{display:none;width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);align-items:center;justify-content:center;cursor:pointer}
+.nav-toggle span{display:block;width:16px;height:2px;background:var(--ink-2);position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:16px;height:2px;background:var(--ink-2)}
+.nav-toggle span::before{top:-5px}
+.nav-toggle span::after{top:5px}
+
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+[id]{scroll-margin-top:calc(var(--ann-h) + var(--head-h) + 14px)}
+
+/* ===== 首屏 ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1200px 380px at 82% -10%,rgba(201,162,39,.16),transparent 62%),
+    linear-gradient(180deg,#fbf8f0,#f2edde);
+  border-bottom:1px solid var(--line);
+}
+.hero .wrap{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:40px;align-items:center;padding-top:52px;padding-bottom:56px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.16em;color:var(--brand-2);
+  background:rgba(201,162,39,.13);border:1px solid rgba(201,162,39,.34);
+  padding:4px 12px;border-radius:20px;margin-bottom:18px;font-weight:600;
+}
+.hero-eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+.hero h1{
+  font-size:clamp(30px,4.4vw,50px);
+  letter-spacing:.01em;
+  color:var(--ink);
+}
+.hero h1 em{font-style:normal;color:var(--brand-2)}
+.hero-lead{margin-top:16px;font-size:15.5px;color:var(--ink-2);max-width:34em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-meta .pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:20px;padding:5px 13px;font-size:12.5px;color:var(--ink-2);
+  box-shadow:var(--shadow-s);
+}
+.hero-meta .pill b{color:var(--brand-2);font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-actions .btn{height:42px;padding:0 22px;border-radius:8px;font-size:14px}
+.hero-actions .btn.ghost{background:var(--panel)}
+
+.hero-art{position:relative}
+.crate-card{
+  position:relative;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;box-shadow:var(--shadow);padding:18px;
+}
+.crate-card .label{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:12px;
+}
+.crate-card .label b{color:var(--accent);letter-spacing:.06em}
+.reel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reel{
+  border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f3efe4;
+  display:flex;flex-direction:column;
+}
+.reel img{width:100%;height:78px;object-fit:cover}
+.reel span{font-size:11px;padding:6px 7px;color:var(--ink-2);line-height:1.35;background:var(--panel)}
+.crate-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  font-size:12px;color:var(--muted);
+}
+.crate-foot b{color:var(--ink);font-weight:700}
+
+/* ===== 主布局：三栏门户 ===== */
+.layout{
+  display:grid;
+  grid-template-columns:186px minmax(0,1fr) 250px;
+  gap:26px;
+  padding-top:34px;padding-bottom:56px;
+  align-items:start;
+}
+.channel-col{position:sticky;top:calc(var(--ann-h) + var(--head-h) + 16px)}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow-s);
+}
+.panel-head{
+  padding:12px 14px;border-bottom:1px solid var(--line);
+  font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:600;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.channel-list{padding:8px}
+.channel-list a{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:8px 10px;border-radius:var(--radius-s);font-size:13.5px;color:var(--ink-2);
+}
+.channel-list a small{color:#a9a294;font-size:11px;font-variant-numeric:tabular-nums}
+.channel-list a:hover{background:var(--band);color:var(--brand-2)}
+.channel-list a.on{background:rgba(201,162,39,.15);color:var(--brand-2);font-weight:600}
+.channel-list a.on small{color:var(--brand-2)}
+.side-note{padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line)}
+
+/* 中栏 */
+.main-col{min-width:0}
+.section{margin-bottom:38px}
+.sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  padding-bottom:10px;margin-bottom:18px;border-bottom:1px solid var(--line);
+}
+.sec-head h2{font-size:21px;display:flex;align-items:center;gap:10px}
+.sec-head h2::before{
+  content:"";width:4px;height:19px;border-radius:2px;
+  background:linear-gradient(180deg,var(--brand),var(--brand-2));display:block;
+}
+.sec-head .hint{font-size:12.5px;color:var(--muted);text-align:right}
+.sec-head .hint a{border-bottom:1px solid var(--line);padding-bottom:1px}
+.sec-head .hint a:hover{border-color:var(--brand-2)}
+
+/* 概览正文 */
+.overview{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;box-shadow:var(--shadow-s);
+}
+.overview p{color:var(--ink-2);font-size:14.5px;margin-bottom:12px}
+.overview p:last-child{margin-bottom:0}
+.overview strong{color:var(--ink);font-weight:700}
+
+/* 精选卡片 */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-s);
+  transition:transform .16s,box-shadow .16s,border-color .16s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#d5cdb9}
+.card .cover{position:relative;background:#eee8d9}
+.card .cover img{width:100%;height:132px;object-fit:cover}
+.card .cover .type{
+  position:absolute;left:8px;top:8px;
+  background:rgba(27,26,23,.82);color:#f6efdc;
+  font-size:10.5px;letter-spacing:.08em;padding:2px 7px;border-radius:3px;
+}
+.card .body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:15px;line-height:1.45}
+.card h3 a:hover{color:var(--brand-2)}
+.card .desc{font-size:12.5px;color:var(--muted);line-height:1.66;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{
+  font-size:11px;color:var(--accent);background:rgba(47,107,95,.09);
+  border:1px solid rgba(47,107,95,.18);border-radius:3px;padding:1px 6px;
+}
+.card .stat{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:8px;border-top:1px dashed var(--line);
+  font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.card .stat b{color:var(--accent-2);font-weight:700}
+
+/* 动态列表 */
+.feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.feed li{
+  display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);
+  align-items:flex-start;
+}
+.feed li .idx{
+  flex:0 0 auto;font-size:11.5px;color:#b3ab99;font-weight:700;
+  font-variant-numeric:tabular-nums;padding-top:3px;width:18px;
+}
+.feed li .txt{font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.feed li .txt b{color:var(--ink);font-weight:700}
+.feed li .txt em{font-style:normal;color:var(--accent-2);font-size:11.5px;margin-left:6px}
+.feed li:hover .txt b{color:var(--brand-2)}
+
+/* 分类入口 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat{
+  display:flex;flex-direction:column;gap:4px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 13px;box-shadow:var(--shadow-s);transition:.16s;
+}
+.cat:hover{border-color:var(--brand);background:#fffdf3;transform:translateY(-1px)}
+.cat b{font-size:14px;color:var(--ink)}
+.cat small{font-size:11.5px;color:var(--muted);line-height:1.55}
+.cat .cnt{font-size:11px;color:var(--brand-2);font-weight:600;margin-top:2px}
+
+/* 深度解析 */
+.deep{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow-s);
+}
+.deep h3{
+  font-size:15.5px;margin:20px 0 8px;padding-left:11px;position:relative;
+}
+.deep h3:first-of-type{margin-top:6px}
+.deep h3::before{
+  content:"";position:absolute;left:0;top:.45em;width:3px;height:14px;
+  background:var(--brand);border-radius:2px;
+}
+.deep p{font-size:14px;color:var(--ink-2);margin-bottom:10px}
+.deep ul{margin:6px 0 12px;display:grid;gap:6px}
+.deep ul li{
+  font-size:13.5px;color:var(--ink-2);padding-left:16px;position:relative;line-height:1.7;
+}
+.deep ul li::before{
+  content:"";position:absolute;left:3px;top:.72em;width:5px;height:5px;
+  border-radius:1px;background:var(--accent);opacity:.7;
+}
+.deep ul li b{color:var(--ink)}
+.compare{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 14px;
+}
+.compare .box{
+  background:var(--band);border-radius:var(--radius-s);padding:12px 14px;
+  border-left:3px solid var(--brand);
+}
+.compare .box.alt{border-left-color:var(--accent)}
+.compare .box b{display:block;font-size:13px;margin-bottom:4px}
+.compare .box span{font-size:12.5px;color:var(--muted);line-height:1.65;display:block}
+
+/* 体验路径：编号步骤 */
+.steps{display:grid;gap:0}
+.step{
+  display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;
+  padding:14px 0;border-bottom:1px dashed var(--line);
+}
+.step:last-child{border-bottom:0}
+.step .num{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(201,162,39,.16);color:var(--brand-2);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;
+  border:1px solid rgba(201,162,39,.4);
+}
+.step b{display:block;font-size:14.5px;margin-bottom:3px}
+.step p{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* FAQ */
+.faq{display:grid;gap:10px}
+.faq details{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);
+  box-shadow:var(--shadow-s);overflow:hidden;
+}
+.faq summary{
+  cursor:pointer;padding:13px 16px;font-size:14px;font-weight:600;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  list-style:none;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";font-size:17px;color:var(--brand-2);font-weight:400;line-height:1;
+  flex:0 0 auto;
+}
+.faq details[open] summary::after{content:"−"}
+.faq details[open] summary{background:#fbf7ea;border-bottom:1px solid var(--line)}
+.faq .ans{padding:13px 16px 15px;font-size:13.5px;color:var(--ink-2);line-height:1.78}
+.faq .ans b{color:var(--ink)}
+
+/* 评论 */
+.comments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmt{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);
+  padding:12px 14px;box-shadow:var(--shadow-s);
+}
+.cmt .who{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.cmt .av{
+  width:24px;height:24px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(135deg,#d9c26a,#8a6d13);color:#fff;
+  font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+.cmt .nm{font-size:12.5px;font-weight:700;color:var(--ink)}
+.cmt .tm{font-size:11px;color:#aaa392;margin-left:auto;font-variant-numeric:tabular-nums}
+.cmt p{font-size:13px;color:var(--ink-2);line-height:1.7}
+.cmt p b{color:var(--brand-2);font-weight:600}
+
+/* 相关资讯 */
+.news{display:grid;gap:0}
+.news article{
+  display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;
+  padding:14px 0;border-bottom:1px dashed var(--line);align-items:start;
+}
+.news article:last-child{border-bottom:0}
+.news .thumb img{width:96px;height:66px;object-fit:cover;border-radius:var(--radius-s);border:1px solid var(--line)}
+.news h4{font-size:14.5px;margin-bottom:4px}
+.news h4 a:hover{color:var(--brand-2)}
+.news .dt{font-size:11.5px;color:var(--brand-2);font-weight:600;font-variant-numeric:tabular-nums;margin-right:8px}
+.news p{font-size:12.5px;color:var(--muted);line-height:1.68}
+
+/* 相关推荐标签索引 */
+.rec-tags{display:flex;flex-wrap:wrap;gap:8px}
+.rec-tags a{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;
+  padding:6px 13px;font-size:13px;color:var(--ink-2);box-shadow:var(--shadow-s);
+}
+.rec-tags a:hover{border-color:var(--brand);color:var(--brand-2);background:#fffdf3}
+.rec-tags a small{color:#aaa392;font-size:11px}
+
+/* 榜单 */
+.rank{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-s);overflow:hidden}
+.rank li{
+  display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:11px 15px;border-bottom:1px solid #f0ebdf;font-size:13.5px;
+}
+.rank li:last-child{border-bottom:0}
+.rank .no{
+  font-weight:800;font-size:14px;color:#c3bba7;font-variant-numeric:tabular-nums;
+  font-style:italic;
+}
+.rank li:nth-child(1) .no{color:var(--accent-2)}
+.rank li:nth-child(2) .no{color:#c98a2a}
+.rank li:nth-child(3) .no{color:var(--brand-2)}
+.rank .nm b{font-weight:600}
+.rank .nm span{display:block;font-size:11.5px;color:var(--muted)}
+.rank .sc{
+  font-size:12px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;
+  background:rgba(47,107,95,.08);border-radius:4px;padding:2px 7px;
+}
+
+/* 右栏 */
+.aside-col{display:grid;gap:20px;position:sticky;top:calc(var(--ann-h) + var(--head-h) + 16px)}
+.aside-sec .panel-head{padding:10px 13px}
+.aside-list{padding:6px 8px}
+.aside-list li a{
+  display:flex;gap:9px;align-items:flex-start;
+  padding:8px 6px;border-radius:var(--radius-s);font-size:13px;line-height:1.55;color:var(--ink-2);
+}
+.aside-list li a:hover{background:var(--band);color:var(--brand-2)}
+.aside-list .n{
+  flex:0 0 auto;font-size:11px;font-weight:700;color:#b3ab99;
+  font-variant-numeric:tabular-nums;padding-top:2px;width:14px;
+}
+.aside-list li:first-child .n{color:var(--accent-2)}
+.mini-feed{padding:10px 13px;display:grid;gap:9px;font-size:12.5px;color:var(--ink-2)}
+.mini-feed div{display:flex;gap:8px;line-height:1.55}
+.mini-feed .dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--brand);margin-top:7px}
+.mini-feed time{color:#aaa392;font-size:11px;margin-left:auto;flex:0 0 auto;font-variant-numeric:tabular-nums}
+
+/* 页尾 */
+.site-foot{background:#221f18;color:#cfc7b4;margin-top:10px}
+.site-foot .wrap{padding-top:44px;padding-bottom:26px}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.09)}
+.foot-brand .brand-name{color:#f4ecd8;font-size:18px}
+.foot-brand .brand-sub{color:#8f8877}
+.foot-brand p{margin-top:12px;font-size:13px;line-height:1.8;color:#a8a090;max-width:30em}
+.foot-col h4{font-size:13px;color:#f0e8d4;letter-spacing:.08em;margin-bottom:12px}
+.foot-col a{display:block;font-size:13px;color:#a8a090;padding:4px 0}
+.foot-col a:hover{color:var(--brand)}
+.foot-bottom{padding-top:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12px;color:#8a8272}
+.foot-bottom .note{max-width:62em;line-height:1.75}
+
+/* 搜索无结果 */
+.no-result{
+  display:none;padding:16px;background:#fbf7ea;border:1px dashed var(--brand);
+  border-radius:var(--radius-s);color:var(--brand-2);font-size:13.5px;margin-top:12px;
+}
+.no-result.show{display:block}
+.hidden{display:none !important}
+
+/* ===== 响应式 ===== */
+@media (max-width:1180px){
+  .layout{grid-template-columns:170px minmax(0,1fr);}
+  .aside-col{display:none}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot-top{grid-template-columns:1.4fr 1fr 1fr}
+}
+@media (max-width:1024px){
+  .nav{display:none}
+  .nav-toggle{display:flex}
+  .head-tools .search-mini input{width:140px}
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .hero-art{order:2}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .channel-col{position:static}
+  .channel-list{display:flex;flex-wrap:wrap;gap:4px}
+  .channel-list a{flex:0 0 auto;border:1px solid var(--line);background:var(--panel)}
+  .channel-list a small{display:none}
+  .side-note{display:none}
+}
+@media (max-width:900px){
+  .feed{grid-template-columns:1fr}
+  .comments{grid-template-columns:1fr}
+  .compare{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:740px){
+  :root{--ann-h:34px;--head-h:58px}
+  .wrap{padding:0 14px}
+  .annbar .more{display:none}
+  .annbar{font-size:12px}
+  .head-tools .search-mini{display:none}
+  .hero .wrap{padding-top:34px;padding-bottom:38px}
+  .hero h1{font-size:30px}
+  .hero-lead{font-size:14.5px}
+  .card-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr}
+  .news article{grid-template-columns:80px minmax(0,1fr)}
+  .news .thumb img{width:80px;height:58px}
+  .deep,.overview{padding:18px 16px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .sec-head .hint{text-align:left}
+  .foot-top{grid-template-columns:1fr 1fr;gap:22px}
+  .foot-brand{grid-column:1 / -1}
+  .reel-grid{grid-template-columns:repeat(3,1fr)}
+  .reel img{height:64px}
+  .reel span{font-size:10px;padding:5px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- 吸顶公告条 + 页头 -->
+<div class="sticky-wrap">
+  <div class="annbar" role="region" aria-label="站点公告">
+    <div class="wrap">
+      <span class="tag">新入库</span>
+      <span class="txt">本周新增 <b>14 条</b>放映档案：含《潮汐备忘录》第 3 场映后记录、<b>「十六毫米夜航」</b>片单补档 6 部。</span>
+      <a class="more" href="#updates">查看更新</a>
+    </div>
+  </div>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="黄色仓库huckc 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="3" y="11" width="34" height="22" rx="3" fill="#c9a227"/>
+          <rect x="3" y="11" width="34" height="6" rx="3" fill="#8a6d13"/>
+          <rect x="8" y="19" width="7" height="9" rx="1.4" fill="#f7f4ec"/>
+          <rect x="18" y="19" width="7" height="9" rx="1.4" fill="#f7f4ec"/>
+          <rect x="28" y="19" width="4" height="9" rx="1.4" fill="#f7f4ec"/>
+          <circle cx="20" cy="7" r="3.4" fill="#2f6b5f"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">黄色仓库huckc</span>
+          <span class="brand-sub">Huangse Cangku Archive</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="#overview">档案概览</a>
+        <a href="#featured">精选片单</a>
+        <a href="#updates">最新入库</a>
+        <a href="#category">分类检索</a>
+        <a href="#deep">深度解析</a>
+        <a href="#guide">观看路径</a>
+        <a href="#faq">常见问答</a>
+        <a href="#rank">仓库榜单</a>
+      </nav>
+
+      <div class="head-tools">
+        <div class="search-mini">
+          <input id="q" type="search" placeholder="检索片名 / 类型 / 条目" aria-label="站内检索片名或类型">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 10.8l3.2 3.2M11.6 7a4.6 4.6 0 11-9.2 0 4.6 4.6 0 019.2 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <a class="btn ghost" href="#faq">使用说明</a>
+        <a class="btn" href="#featured">进入片单</a>
+        <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-main">
+        <div class="hero-eyebrow"><i></i>独立影像与仓库放映档案</div>
+        <h1>黄色仓库huckc</h1>
+        <p class="hero-lead">这里收存的不是院线大片，而是散落在仓库、旧放映室和独立空间里的影像：十六毫米拷贝、导演自制的长片、记录一场放映全过程的场刊。每一条档案都写明放映时间、介质与来源，可查、可比对。</p>
+        <div class="hero-meta">
+          <span class="pill"><b>1,284</b> 条放映档案</span>
+          <span class="pill"><b>36</b> 个策展单元</span>
+          <span class="pill"><b>本周 +14</b> 条入库</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="#featured">浏览精选片单</a>
+          <a class="btn ghost" href="#category">按类型检索</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="false">
+        <div class="crate-card">
+          <div class="label"><span>仓库上架 · 第 47 批</span><b>在架 6 部</b></div>
+          <div class="reel-grid">
+            <div class="reel"><img src="https://picsum.photos/seed/chaoxi-beiwanglu12/400/300" width="400" height="300" loading="lazy" alt="《潮汐备忘录》放映档案封面"><span>潮汐备忘录</span></div>
+            <div class="reel"><img src="https://picsum.photos/seed/shicunmiyehang08/400/300" width="400" height="300" loading="lazy" alt="《十六毫米夜航》放映档案封面"><span>十六毫米夜航</span></div>
+            <div class="reel"><img src="https://picsum.photos/seed/hongqi-lou23/400/300" width="400" height="300" loading="lazy" alt="《红旗楼》修复版档案封面"><span>红旗楼·修复</span></div>
+            <div class="reel"><img src="https://picsum.photos/seed/yejiantian03/400/300" width="400" height="300" loading="lazy" alt="《夜间田》短片档案封面"><span>夜间田</span></div>
+            <div class="reel"><img src="https://picsum.photos/seed/zaochan45/400/300" width="400" height="300" loading="lazy" alt="《早场》放映手册封面"><span>早场</span></div>
+            <div class="reel"><img src="https://picsum.photos/seed/tanwen1919/400/300" width="400" height="300" loading="lazy" alt="《探问 1919》档案封面"><span>探问 1919</span></div>
+          </div>
+          <div class="crate-foot"><span>最近更新 <b>11 月 27 日</b></span><span>介质：16mm / DCP / 录像带</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三栏布局 -->
+  <div class="wrap layout">
+
+    <!-- 左栏：频道索引 -->
+    <aside class="channel-col" aria-label="频道索引">
+      <div class="panel">
+        <div class="panel-head"><span>频道索引</span><span>12</span></div>
+        <nav class="channel-list" aria-label="频道导航">
+          <a class="on" href="#featured">实验长片<small>186</small></a>
+          <a href="#featured">短片合集<small>243</small></a>
+          <a href="#featured">纪录影像<small>171</small></a>
+          <a href="#featured">修复放映<small>92</small></a>
+          <a href="#featured">仓库场刊<small>134</small></a>
+          <a href="#featured">导演手记<small>88</small></a>
+          <a href="#featured">映后对谈<small>117</small></a>
+          <a href="#featured">院校作品<small>96</small></a>
+          <a href="#featured">地方影像志<small>74</small></a>
+          <a href="#featured">胶片介质<small>53</small></a>
+          <a href="#updates">最新入库<small>14</small></a>
+          <a href="#rank">评分榜单<small>50</small></a>
+        </nav>
+        <div class="side-note">频道按内容形态与介质划分，同一部作品可能同时出现在「修复放映」与「胶片介质」中。</div>
+      </div>
+    </aside>
+
+    <!-- 中栏 -->
+    <div class="main-col">
+
+      <!-- 1 概览 -->
+      <section class="section" id="overview">
+        <div class="sec-head">
+          <h2>仓库里存的是什么</h2>
+          <div class="hint">约 420 字 · 领域概览</div>
+        </div>
+        <div class="overview">
+          <p><strong>黄色仓库huckc</strong>记录的对象，是那些没有进入常规发行渠道的影像。它们大致分为四类：一是独立导演自筹拍摄的<strong>实验长片</strong>，往往只有一两个拷贝，靠小规模放映流转；二是<strong>短片合集</strong>，多在院校展映、独立影展的夜场单元中出现，单片时长 8 到 40 分钟不等；三是<strong>纪录影像</strong>，选题集中在城市变迁、工厂生活与地方口述史；四是<strong>修复放映</strong>，把受潮、划伤的旧胶片重新扫描上架。</p>
+          <p>与普通片库不同，这里更在意「一次放映」而不是「一部电影」。同一条目下会记录放映地点、介质、拷贝状况、现场人数和映后讨论内容。比如《十六毫米夜航》在三个不同空间放映过，三次的放映记录各自独立，观众看到的画面损耗程度也不同。这种颗粒度，让比对同一部作品的不同场次成为可能。</p>
+          <p>当前值得关注的方向有三个：一是<strong>地方影像志</strong>单元近半年扩充明显，出现了《夜间田》《早场》这类以县城日常为对象的作品；二是<strong>胶片介质</strong>条目开始标注拷贝的物理状态，包括片基类型、齿孔磨损与是否需现场手动接片；三是<strong>仓库场刊</strong>的数字化，把当年手写的放映说明与排片表扫描归档，成为研究独立放映史的一手材料。</p>
+        </div>
+      </section>
+
+      <!-- 2 精选卡片 -->
+      <section class="section" id="featured">
+        <div class="sec-head">
+          <h2>精选片单与放映档案</h2>
+          <div class="hint"><a href="#updates">按入库时间排序 →</a></div>
+        </div>
+        <div class="card-grid">
+
+          <article class="card">
+            <div class="cover">
+              <img src="https://picsum.photos/seed/chaoxi-beiwanglu12/400/300" width="400" height="300" loading="lazy" alt="《潮汐备忘录》实验长片档案封面">
+              <span class="type">实验长片</span>
+            </div>
+            <div class="body">
+              <h3><a href="#featured">潮汐备忘录</a></h3>
+              <p class="desc">以潮汐涨落为剪辑节奏的 96 分钟长片，全片只有 41 个镜头，大量使用固定机位拍摄滩涂。已收录 3 场放映记录，其中一场为露天放映。</p>
+              <div class="tags"><span>长镜头</span><span>沿海影像</span><span>16mm</span></div>
+              <div class="stat"><span>评分 <b>8.6</b></span><span>放映 3 场</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover">
+              <img src="https://picsum.photos/seed/shicunmiyehang08/400/300" width="400" height="300" loading="lazy" alt="《十六毫米夜航》放映档案封面">
+              <span class="type">胶片放映</span>
+            </div>
+            <div class="body">
+              <h3><a href="#featured">十六毫米夜航</a></h3>
+              <p class="desc">一部关于夜间长途货运的纪录短片，拷贝片基已出现明显划痕。档案中标注了每一处断片的接片位置，适合研究胶片损耗的观众。</p>
+              <div class="tags"><span>纪录</span><span>夜间拍摄</span><span>拷贝状态</span></div>
+              <div class="stat"><span>评分 <b>8.1</b></span><span>片长 38 分钟</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover">
+              <img src="https://picsum.photos/seed/hongqi-lou23/400/300" width="400" height="300" loading="lazy" alt="《红旗楼》修复版档案封面">
+              <span class="type">修复放映</span>
+            </div>
+            <div class="body">
+              <h3><a href="#featured">红旗楼（修复版）</a></h3>
+              <p class="desc">1987 年拍摄、长期存放于厂区仓库的工人题材长片，2025 年完成 2K 扫描。档案附修复前后的画面对照与声音处理说明。</p>
+              <div class="tags"><span>工人题材</span><span>2K 修复</span><span>厂区记忆</span></div>
+              <div class="stat"><span>评分 <b>8.9</b></span><span>修复 2025</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover">
+              <img src="https://picsum.photos/seed/yejiantian03/400/300" width="400" height="300" loading="lazy" alt="《夜间田》短片档案封面">
+              <span class="type">短片合集</span>
+            </div>
+            <div class="body">
+              <h3><a href="#featured">夜间田</a></h3>
+              <p class="desc">与《早场》同属「县城夜与晨」单元。全片夜间实景拍摄，用一盏 LED 灯完成照明，画面噪点被保留为风格的一部分。</p>
+              <div class="tags"><span>县城影像</span><span>夜戏</span><span>低成本</span></div>
+              <div class="stat"><span>评分 <b>7.8</b></span><span>片长 22 分钟</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover">
+              <img src="https://picsum.photos/seed/zaochan45/400/300" width="400" height="300" loading="lazy" alt="《早场》放映手册封面">
+              <span class="type">场刊档案</span>
+            </div>
+            <div class="body">
+              <h3><a href="#featured">早场 · 放映手册</a></h3>
+              <p class="desc">一份 12 页的手写场刊，记录了 2009 年一次清晨六点开始的放映活动，含排片表、观众留言与当天天气。已完整扫描上架。</p>
+              <div class="tags"><span>场刊</span><span>手写材料</span><span>放映史</span></div>
+              <div class="stat"><span>页数 <b>12</b></span><span>入库 2009</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover">
+              <img src="https://picsum.photos/seed/tanwen1919/400/300" width="400" height="300" loading="lazy" alt="《探问 1919》纪录影像档案封面">
+              <span class="type">纪录影像</span>
+            </div>
+            <div class="body">
+              <h3><a href="#featured">探问 1919</a></h3>
+              <p class="desc">以一条老街的门牌号为线索，串起七位居民的口述。档案中保留了未采用的 40 分钟采访素材索引，可按受访者检索。</p>
+              <div class="tags"><span>口述史</span><span>城市变迁</span><span>素材索引</span></div>
+              <div class="stat"><span>评分 <b>8.4</b></span><span>片长 74 分钟</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover">
+              <img src="https://picsum.photos/seed/qingshui-xiang17/400/300" width="400" height="300" loading="lazy" alt="《清水巷十七号》实验长片档案封面">
+              <span class="type">实验长片</span>
+            </div>
+            <div class="body">
+              <h3><a href="#featured">清水巷十七号</a></h3>
+              <p class="desc">在一栋待拆迁的居民楼里完成的室内长片，全程自然光，演员为楼内住户。档案记录了拍摄期间楼体结构的变化。</p>
+              <div class="tags"><span>室内调度</span><span>非职业演员</span><span>拆迁记忆</span></div>
+              <div class="stat"><span>评分 <b>8.0</b></span><span>放映 2 场</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover">
+              <img src="https://picsum.photos/seed/wajiang-song11/400/300" width="400" height="300" loading="lazy" alt="《瓦匠颂》院校作品档案封面">
+              <span class="type">院校作品</span>
+            </div>
+            <div class="body">
+              <h3><a href="#featured">瓦匠颂</a></h3>
+              <p class="desc">毕业作品，围绕一位老瓦匠的三天工作展开。档案中附有导演手记，说明为何放弃配乐、只用现场环境声。</p>
+              <div class="tags"><span>手艺人</span><span>环境声</span><span>导演手记</span></div>
+              <div class="stat"><span>评分 <b>7.6</b></span><span>片长 31 分钟</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover">
+              <img src="https://picsum.photos/seed/bingchang-riji29/400/300" width="400" height="300" loading="lazy" alt="《冰厂日记》纪录影像档案封面">
+              <span class="type">纪录影像</span>
+            </div>
+            <div class="body">
+              <h3><a href="#featured">冰厂日记</a></h3>
+              <p class="desc">连续四个夏天在同一家制冰厂拍摄，素材跨度八年。档案按年份分层整理，可对比同一工位在不同年份的样貌。</p>
+              <div class="tags"><span>长时间跨度</span><span>工厂</span><span>分层档案</span></div>
+              <div class="stat"><span>评分 <b>8.7</b></span><span>跨度 8 年</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 3 最新更新 -->
+      <section class="section" id="updates">
+        <div class="sec-head">
+          <h2>最新入库与放映动态</h2>
+          <div class="hint">11 月 21 日 — 11 月 29 日</div>
+        </div>
+        <ul class="feed">
+          <li><span class="idx">01</span><div class="txt"><b>潮汐备忘录</b> 第 3 场映后记录已上架，含 46 分钟现场录音整理稿。<em>11-28</em></div></li>
+          <li><span class="idx">02</span><div class="txt"><b>十六毫米夜航</b> 补录两处断片接片位置，拷贝状态更新为「需现场手动接片」。<em>11-27</em></div></li>
+          <li><span class="idx">03</span><div class="txt"><b>「县城夜与晨」单元</b> 新增 4 部短片条目，其中 2 部为首次公开。<em>11-27</em></div></li>
+          <li><span class="idx">04</span><div class="txt"><b>红旗楼（修复版）</b> 修复前后对照图集上线，共 18 组画面。<em>11-26</em></div></li>
+          <li><span class="idx">05</span><div class="txt"><b>早场 · 放映手册</b> 第 7 至 12 页完成高清重扫，手写留言可辨认。<em>11-25</em></div></li>
+          <li><span class="idx">06</span><div class="txt"><b>探问 1919</b> 未采用素材索引开放检索，按受访者姓名排列。<em>11-24</em></div></li>
+          <li><span class="idx">07</span><div class="txt"><b>清水巷十七号</b> 新增拍摄期间楼体结构照片 9 张。<em>11-23</em></div></li>
+          <li><span class="idx">08</span><div class="txt"><b>冰厂日记</b> 2019 年夏季素材补充归档，工位对照表同步更新。<em>11-22</em></div></li>
+          <li><span class="idx">09</span><div class="txt"><b>仓库场刊</b> 频道新增 2004—2008 年排片表 6 份。<em>11-22</em></div></li>
+          <li><span class="idx">10</span><div class="txt"><b>瓦匠颂</b> 导演手记全本公开，共 3,200 字。<em>11-21</em></div></li>
+        </ul>
+      </section>
+
+      <!-- 4 分类入口 -->
+      <section class="section" id="category">
+        <div class="sec-head">
+          <h2>按类型与介质检索</h2>
+          <div class="hint">8 个分类 · 点击进入对应频道</div>
+        </div>
+        <div class="cat-grid">
+          <a class="cat" href="#featured"><b>实验长片</b><small>非传统叙事、长镜头与固定机位为主</small><span class="cnt">186 条</span></a>
+          <a class="cat" href="#featured"><b>短片合集</b><small>8—40 分钟，常以单元形式放映</small><span class="cnt">243 条</span></a>
+          <a class="cat" href="#featured"><b>纪录影像</b><small>口述史、工厂与地方生活记录</small><span class="cnt">171 条</span></a>
+          <a class="cat" href="#featured"><b>修复放映</b><small>旧拷贝扫描、画面与声音修复</small><span class="cnt">92 条</span></a>
+          <a class="cat" href="#featured"><b>仓库场刊</b><small>手写排片表、放映说明与留言</small><span class="cnt">134 条</span></a>
+          <a class="cat" href="#featured"><b>导演手记</b><small>创作方法、拍摄取舍的第一手说明</small><span class="cnt">88 条</span></a>
+          <a class="cat" href="#featured"><b>映后对谈</b><small>现场录音整理稿与提问记录</small><span class="cnt">117 条</span></a>
+          <a class="cat" href="#featured"><b>胶片介质</b><small>片基、齿孔、接片位置等技术标注</small><span class="cnt">53 条</span></a>
+        </div>
+      </section>
+
+      <!-- 5 深度解析 -->
+      <section class="section" id="deep">
+        <div class="sec-head">
+          <h2>深度解析：同一部作品，为什么值得看不同场次</h2>
+          <div class="hint">约 460 字 · 阅读区</div>
+        </div>
+        <div class="deep">
+          <p>在常规观影经验里，一部电影看一遍就够了。但在仓库放映的语境下，同一部作品的不同场次，实际是三个变量叠加的结果：<strong>拷贝状态</strong>、<strong>放映空间</strong>与<strong>现场观众</strong>。理解这三点，才算真正读懂一条放映档案。</p>
+
+          <h3>拷贝状态决定你看到什么</h3>
+          <p>以《十六毫米夜航》为例，现存三个可放映拷贝，档案中分别标注为 A、B、C。A 拷贝保存最好，但第 2 本与第 3 本之间有一处手动接片；B 拷贝划痕明显，尤其夜景段落；C 拷贝声音偏慢，需在放映时微调转速。选择哪一场，等于选择接受哪一种损耗。</p>
+          <ul>
+            <li><b>A 拷贝：</b>画面完整度最高，接片处会短暂跳帧，适合首次观看。</li>
+            <li><b>B 拷贝：</b>划痕集中在后 20 分钟，适合已看过一遍、想观察胶片物理变化的观众。</li>
+            <li><b>C 拷贝：</b>声音问题更突出，需现场调机，适合对放映技术本身感兴趣的人。</li>
+          </ul>
+
+          <h3>放映空间改变观看节奏</h3>
+          <p>同一部《潮汐备忘录》，在标准放映厅与露天场地放映，体验差异极大。露天场次受环境光影响，前半段画面偏灰；而标准厅的场次，观众更容易注意到长镜头内部的声音层次。档案中会记录场地类型、银幕尺寸与是否使用遮光处理。</p>
+
+          <h3>两种常见片单的差别</h3>
+          <div class="compare">
+            <div class="box">
+              <b>主题单元式片单</b>
+              <span>围绕一个母题组织，如「县城夜与晨」，片目之间互相呼应。适合想建立整体认识的观众，但单片水平参差。</span>
+            </div>
+            <div class="box alt">
+              <b>导演回顾式片单</b>
+              <span>集中放映同一导演不同时期作品。适合观察创作变化，但早期作品往往拷贝状况较差，需要提前看档案标注。</span>
+            </div>
+          </div>
+
+          <h3>判断一条档案可信度的三个线索</h3>
+          <p>仓库档案由不同来源汇集，质量并不一致。判断时可以先看三点：一是是否有<strong>原始场刊或票据</strong>作为佐证；二是放映记录是否写明了<strong>具体日期与场地</strong>；三是技术标注是否具体到<strong>本数、接片位置或转速</strong>。三项齐全的条目，通常由长期参与放映的人员整理，可靠度更高。</p>
+        </div>
+      </section>
+
+      <!-- 6 体验路径 -->
+      <section class="section" id="guide">
+        <div class="sec-head">
+          <h2>观看与检索路径建议</h2>
+          <div class="hint">按顺序推进，减少无效投入</div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div><b>先从短片合集入手</b><p>单片时长短、类型集中，适合快速判断自己偏好纪录、实验还是叙事向。建议先看「县城夜与晨」单元的两部：《夜间田》与《早场》。</p></div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div><b>确认自己能接受哪种介质</b><p>胶片放映的画面抖动与噪点是风格的一部分，若更在意画面稳定，优先选择已完成 2K 扫描的修复条目，如《红旗楼（修复版）》。</p></div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div><b>用放映记录筛掉高风险场次</b><p>档案中若标注「需现场手动接片」「声音偏慢」，说明放映过程可能中断。第一次接触的人，建议避开这类场次。</p></div>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <div><b>再进入长片与跨年项目</b><p>《冰厂日记》这类跨度八年的项目，信息密度高，适合已经建立基本判断之后再看，否则容易在年份分层中迷失。</p></div>
+          </div>
+          <div class="step">
+            <div class="num">5</div>
+            <div><b>最后读场刊与手记</b><p>场刊和导演手记是补充材料，放在看完作品之后读，能对应上具体画面，收获更直接。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 FAQ -->
+      <section class="section" id="faq">
+        <div class="sec-head">
+          <h2>常见问答</h2>
+          <div class="hint">6 个高频问题</div>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>实验长片和普通艺术电影有什么区别？</summary>
+            <div class="ans">主要差别在制作与流通方式。<b>实验长片</b>通常由导演自筹资金、小团队完成，拷贝数量极少，靠独立空间、仓库或院校场地放映；普通艺术电影仍有发行公司介入，有相对固定的放映周期。仓库档案中标注为实验长片的条目，多数只有一到两个可放映拷贝。</div>
+          </details>
+          <details>
+            <summary>胶片放映一般多久会有一次？</summary>
+            <div class="ans">没有固定周期。从现有记录看，<b>胶片介质</b>类条目的放映多集中在春秋两季，单月 2 到 4 场。原因是拷贝运输与放映机维护成本较高，且需提前检查片基状态。具体场次以档案中的放映记录为准。</div>
+          </details>
+          <details>
+            <summary>第一次接触，从哪个条目开始看比较好？</summary>
+            <div class="ans">建议从《夜间田》或《瓦匠颂》开始，两者都在 30 分钟上下，叙事线索清楚，不依赖背景知识。若对修复流程感兴趣，可直接看《红旗楼（修复版）》，档案附有前后对照图集，理解成本较低。</div>
+          </details>
+          <details>
+            <summary>《潮汐备忘录》和《清水巷十七号》有什么不同？</summary>
+            <div class="ans">两者都是实验长片，但取景逻辑相反。《潮汐备忘录》在开阔滩涂拍摄，靠环境声与自然光建立节奏；《清水巷十七号》在待拆迁居民楼内完成，空间封闭、依赖室内调度与非职业演员。前者适合看影像结构，后者适合看人物状态。</div>
+          </details>
+          <details>
+            <summary>修复版和原版拷贝，应该优先看哪个？</summary>
+            <div class="ans">看目的。想完整理解作品内容，优先<b>修复版</b>，画面与声音更稳定；想研究胶片损耗、接片痕迹和放映技术，原版拷贝的记录更有价值。档案中两者分开列出，可对照查看同一段落的不同状态。</div>
+          </details>
+          <details>
+            <summary>仓库场刊里的手写内容能直接引用吗？</summary>
+            <div class="ans">可以引用，但需注明来源为场刊扫描件及对应页码。部分手写内容因原件受潮，字迹辨认存在不确定，档案中已用方括号标出存疑字词。建议引用时保留这些标注，避免误读。</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 8 评论 -->
+      <section class="section" id="comments">
+        <div class="sec-head">
+          <h2>观众与档案整理者的留言</h2>
+          <div class="hint">16 条 · 含中性评价</div>
+        </div>
+        <div class="comments">
+          <div class="cmt"><div class="who"><span class="av">林</span><span class="nm">林间旧放映</span><span class="tm">11-28</span></div><p>《潮汐备忘录》第三场的映后记录整理得很细，尤其关于长镜头内部声音的那段讨论，比正片本身更让我有收获。</p></div>
+          <div class="cmt"><div class="who"><span class="av">周</span><span class="nm">周口胶片</span><span class="tm">11-28</span></div><p>B 拷贝的划痕确实集中在后段，看之前有心理准备就好。<b>十六毫米夜航</b>的夜景段落，噪点反而成了加分项。</p></div>
+          <div class="cmt"><div class="who"><span class="av">陈</span><span class="nm">陈仓巷口</span><span class="tm">11-27</span></div><p>场刊扫描件的清晰度一般，第 9 页有半行字看不清。不过能理解，原件状态摆在那里，有标注存疑字词算是有交代。</p></div>
+          <div class="cmt"><div class="who"><span class="av">吴</span><span class="nm">吴淞路口</span><span class="tm">11-27</span></div><p>《红旗楼》修复前后对照做得好，尤其是车间那组画面，修复后没有过度锐化，保留了胶片的柔和感。</p></div>
+          <div class="cmt"><div class="who"><span class="av">赵</span><span class="nm">赵家渡口</span><span class="tm">11-26</span></div><p>不太喜欢《清水巷十七号》的室内调度，固定机位太多，看到中段有点疲。但非职业演员的状态确实真实。</p></div>
+          <div class="cmt"><div class="who"><span class="av">孙</span><span class="nm">孙桥夜班</span><span class="tm">11-26</span></div><p>《冰厂日记》按年份分层这个设计很实用，我对照了 2016 和 2019 的同一工位，细节变化比解说词更有说服力。</p></div>
+          <div class="cmt"><div class="who"><span class="av">钱</span><span class="nm">钱塘旧影</span><span class="tm">11-25</span></div><p>想问一下《夜间田》有没有第二部的计划？档案里没写，只在导演手记末尾提了一句「还会再拍」。</p></div>
+          <div class="cmt"><div class="who"><span class="av">郑</span><span class="nm">郑村放映员</span><span class="tm">11-25</span></div><p>作为一个放过十几年胶片的人，看到接片位置都标出来，确实是用心。这类信息以前只能靠口口相传。</p></div>
+          <div class="cmt"><div class="who"><span class="av">冯</span><span class="nm">冯家台</span><span class="tm">11-24</span></div><p>《探问 1919》的素材索引比正片还好用，七位受访者的口述单独听，信息密度更高，也不受剪辑顺序影响。</p></div>
+          <div class="cmt"><div class="who"><span class="av">褚</span><span class="nm">褚石桥</span><span class="tm">11-24</span></div><p>整体不错，就是部分条目的评分标准不太统一。有的看画面，有的看现场，混在一起排名会有点误导。</p></div>
+          <div class="cmt"><div class="who"><span class="av">卫</span><span class="nm">卫河沿岸</span><span class="tm">11-23</span></div><p>《瓦匠颂》放弃配乐是对的，现场环境声里那几下敲瓦的节奏，比任何音乐都合适。</p></div>
+          <div class="cmt"><div class="who"><span class="av">蒋</span><span class="nm">蒋巷口</span><span class="tm">11-23</span></div><p>仓库场刊频道更新速度可以再快些，2004 到 2008 的排片表等了挺久。不过内容本身没得说。</p></div>
+          <div class="cmt"><div class="who"><span class="av">沈</span><span class="nm">沈家塘</span><span class="tm">11-22</span></div><p>第一次看修复放映就选了《红旗楼》，画质比想象中好。声音部分偏薄，档案里也写明了，算是预期之内。</p></div>
+          <div class="cmt"><div class="who"><span class="av">韩</span><span class="nm">韩埠头</span><span class="tm">11-22</span></div><p>建议把「县城夜与晨」单元的片目按放映顺序排一下，现在按入库时间排，看不出单元内部的呼应关系。</p></div>
+          <div class="cmt"><div class="who"><span class="av">杨</span><span class="nm">杨树浦路</span><span class="tm">11-21</span></div><p>《早场》那份手写场刊里有一句「今天下雨，来了九个人」，看到这里笑了很久。这种细节才是档案的意义。</p></div>
+          <div class="cmt"><div class="who"><span class="av">朱</span><span class="nm">朱泾桥头</span><span class="tm">11-21</span></div><p>总体质量稳定，偶尔有错别字和年份写错的情况，希望校对再细一点。内容方向是对的。</p></div>
+        </div>
+      </section>
+
+      <!-- 9 相关资讯 -->
+      <section class="section" id="news">
+        <div class="sec-head">
+          <h2>相关资讯</h2>
+          <div class="hint">近两周动态</div>
+        </div>
+        <div class="news">
+          <article>
+            <div class="thumb"><img src="https://picsum.photos/seed/xiancheng-yechen31/600/400" width="600" height="400" loading="lazy" alt="县城夜与晨单元放映现场照片"></div>
+            <div>
+              <h4><a href="#news"><span class="dt">11-27</span>「县城夜与晨」单元扩充至 9 部，两部新片首次公开</a></h4>
+              <p>新增《夜班车》《河堤以南》，均以县城夜间为背景，单片时长不足 25 分钟，档案含导演手记节选。</p>
+            </div>
+          </article>
+          <article>
+            <div class="thumb"><img src="https://picsum.photos/seed/jiaopian-jiezhi19/600/400" width="600" height="400" loading="lazy" alt="胶片拷贝接片位置检查现场"></div>
+            <div>
+              <h4><a href="#news"><span class="dt">11-25</span>胶片介质条目新增「接片位置」字段，首批 23 条完成标注</a></h4>
+              <p>标注内容包括接片所在本数、位置与操作人，便于观众判断放映中断的可能节点。</p>
+            </div>
+          </article>
+          <article>
+            <div class="thumb"><img src="https://picsum.photos/seed/hongqilou-xiufu42/600/400" width="600" height="400" loading="lazy" alt="红旗楼修复工作台与扫描设备"></div>
+            <div>
+              <h4><a href="#news"><span class="dt">11-24</span>《红旗楼》修复图集上线，18 组画面对照公开</a></h4>
+              <p>对照图集按场景排列，附修复说明，重点解释为何保留部分划痕而不做完全抹除。</p>
+            </div>
+          </article>
+          <article>
+            <div class="thumb"><img src="https://picsum.photos/seed/changkan-paipian08/600/400" width="600" height="400" loading="lazy" alt="仓库场刊手写排片表扫描件"></div>
+            <div>
+              <h4><a href="#news"><span class="dt">11-22</span>2004—2008 年排片表补档完成，场刊频道增至 134 条</a></h4>
+              <p>补档内容以手写排片表为主，部分页面附有观众留言，可反映当时的放映频次与观众规模。</p>
+            </div>
+          </article>
+          <article>
+            <div class="thumb"><img src="https://picsum.photos/seed/bingchang-fenceng55/600/400" width="600" height="400" loading="lazy" alt="冰厂日记按年份整理的素材架"></div>
+            <div>
+              <h4><a href="#news"><span class="dt">11-21</span>《冰厂日记》2019 年素材归档，工位对照表更新</a></h4>
+              <p>新增夏季素材 37 分钟，工位对照表补入两个新岗位，可跨年份比对同一位置的人员变动。</p>
+            </div>
+          </article>
+          <article>
+            <div class="thumb"><img src="https://picsum.photos/seed/yinghou-duitan77/600/400" width="600" height="400" loading="lazy" alt="映后对谈现场录音整理工作照"></div>
+            <div>
+              <h4><a href="#news"><span class="dt">11-20</span>映后对谈频道整理规范调整，录音稿需标注时间码</a></h4>
+              <p>新规范要求所有整理稿按 5 分钟间隔标注时间码，方便读者定位到具体的问答片段。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 10 相关推荐 -->
+      <section class="section" id="related">
+        <div class="sec-head">
+          <h2>相关推荐与延伸方向</h2>
+          <div class="hint">标签索引</div>
+        </div>
+        <div class="rec-tags">
+          <a href="#featured">非职业演员作品 <small>27</small></a>
+          <a href="#featured">长镜头实验 <small>19</small></a>
+          <a href="#featured">工厂与车间影像 <small>34</small></a>
+          <a href="#featured">县城夜间拍摄 <small>16</small></a>
+          <a href="#featured">手写场刊整理 <small>41</small></a>
+          <a href="#featured">16mm 拷贝状态标注 <small>23</small></a>
+          <a href="#featured">口述史素材索引 <small>12</small></a>
+          <a href="#featured">旧片 2K 扫描流程 <small>8</small></a>
+        </div>
+      </section>
+
+      <!-- 11 榜单 -->
+      <section class="section" id="rank">
+        <div class="sec-head">
+          <h2>仓库评分榜</h2>
+          <div class="hint">综合画面、现场与档案完整度</div>
+        </div>
+        <ol class="rank">
+          <li><span class="no">01</span><div class="nm"><b>红旗楼（修复版）</b><span>修复放映 · 档案完整度最高</span></div><span class="sc">8.9</span></li>
+          <li><span class="no">02</span><div class="nm"><b>冰厂日记</b><span>纪录影像 · 跨八年素材</span></div><span class="sc">8.7</span></li>
+          <li><span class="no">03</span><div class="nm"><b>潮汐备忘录</b><span>实验长片 · 三场放映记录</span></div><span class="sc">8.6</span></li>
+          <li><span class="no">04</span><div class="nm"><b>探问 1919</b><span>纪录影像 · 素材索引开放</span></div><span class="sc">8.4</span></li>
+          <li><span class="no">05</span><div class="nm"><b>十六毫米夜航</b><span>胶片放映 · 接片位置标注</span></div><span class="sc">8.1</span></li>
+          <li><span class="no">06</span><div class="nm"><b>清水巷十七号</b><span>实验长片 · 室内调度</span></div><span class="sc">8.0</span></li>
+          <li><span class="no">07</span><div class="nm"><b>夜间田</b><span>短片合集 · 夜间实景</span></div><span class="sc">7.8</span></li>
+          <li><span class="no">08</span><div class="nm"><b>瓦匠颂</b><span>院校作品 · 导演手记全本</span></div><span class="sc">7.6</span></li>
+        </ol>
+      </section>
+
+    </div>
+
+    <!-- 右栏 -->
+    <aside class="aside-col" aria-label="辅助信息">
+      <section class="panel aside-sec">
+        <div class="panel-head"><span>本周热榜</span><span>TOP 6</span></div>
+        <ul class="aside-list">
+          <li><a href="#featured"><span class="n">1</span>潮汐备忘录 · 第三场映后记录</a></li>
+          <li><a href="#featured"><span class="n">2</span>红旗楼（修复版）对照图集</a></li>
+          <li><a href="#featured"><span class="n">3</span>冰厂日记 · 2019 素材归档</a></li>
+          <li><a href="#featured"><span class="n">4</span>十六毫米夜航 · 接片位置</a></li>
+          <li><a href="#featured"><span class="n">5</span>早场 · 手写场刊第 7—12 页</a></li>
+          <li><a href="#featured"><span class="n">6</span>探问 1919 · 受访者索引</a></li>
+        </ul>
+      </section>
+
+      <section class="panel aside-sec">
+        <div class="panel-head"><span>入库动态</span><span>实时</span></div>
+        <div class="mini-feed">
+          <div><span class="dot"></span><span>《夜班车》条目建档</span><time>11-28</time></div>
+          <div><span class="dot"></span><span>B 拷贝状态更新</span><time>11-27</time></div>
+          <div><span class="dot"></span><span>修复图集 18 组上线</span><time>11-26</time></div>
+          <div><span class="dot"></span><span>场刊重扫 6 页完成</span><time>11-25</time></div>
+          <div><span class="dot"></span><span>素材索引开放检索</span><time>11-24</time></div>
+        </div>
+      </section>
+
+      <section class="panel aside-sec">
+        <div class="panel-head"><span>检索提示</span><span></span></div>
+        <div class="mini-feed">
+          <div><span class="dot"></span><span>输入片名可定位到具体条目</span></div>
+          <div><span class="dot"></span><span>输入「修复」「胶片」「场刊」可筛类型</span></div>
+          <div><span class="dot"></span><span>无结果时会提示相近关键词</span></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="no-result" id="noResult" role="status"></div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand-name">黄色仓库huckc</div>
+        <div class="brand-sub" style="font-size:10.5px;letter-spacing:.22em;">Huangse Cangku Archive</div>
+        <p>以「一次放映」为单位的独立影像档案站，收录片单条目、拷贝状态、场刊扫描与映后记录，供独立影像爱好者查阅与比对。</p>
+      </div>
+      <div class="foot-col">
+        <h4>档案频道</h4>
+        <a href="#featured">实验长片</a>
+        <a href="#featured">短片合集</a>
+        <a href="#featured">纪录影像</a>
+        <a href="#featured">修复放映</a>
+        <a href="#featured">仓库场刊</a>
+      </div>
+      <div class="foot-col">
+        <h4>服务与说明</h4>
+        <a href="#overview">档案概览</a>
+        <a href="#updates">最新入库</a>
+        <a href="#guide">观看路径</a>
+        <a href="#faq">常见问答</a>
+        <a href="#rank">评分榜单</a>
+      </div>
+      <div class="foot-col">
+        <h4>参与方式</h4>
+        <a href="#comments">观众留言</a>
+        <a href="#news">相关资讯</a>
+        <a href="#related">延伸方向</a>
+        <a href="#faq">引用与标注规范</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="note">数据说明：页面中的条目数量、评分与放映记录为示例性档案数据，用于呈现档案结构；条目名称、场刊与素材索引均按独立影像特征生成，不代表对真实作品的收录声明。版权归各作品创作者所有。</div>
+      <div>© 2026 黄色仓库huckc 档案整理组</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var nav = document.querySelector('.nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function(){
+      var open = nav.style.display === 'flex';
+      nav.style.display = open ? '' : 'flex';
+      nav.style.position = 'absolute';
+      nav.style.top = 'calc(var(--ann-h) + var(--head-h))';
+      nav.style.left = '0';
+      nav.style.right = '0';
+      nav.style.flexDirection = 'column';
+      nav.style.alignItems = 'stretch';
+      nav.style.background = 'var(--panel)';
+      nav.style.borderBottom = '1px solid var(--line)';
+      nav.style.padding = '8px 14px 14px';
+      nav.style.boxShadow = 'var(--shadow)';
+      nav.style.zIndex = '70';
+      toggle.setAttribute('aria-expanded', String(!open));
+    });
+  }
+
+  var input = document.getElementById('q');
+  var noResult = document.getElementById('noResult');
+  if (!input) return;
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#featured .card'));
+  var feeds = Array.prototype.slice.call(document.querySelectorAll('#updates .feed li'));
+  var cats = Array.prototype.slice.call(document.querySelectorAll('#category .cat'));
+
+  function reset(){
+    cards.forEach(function(c){ c.classList.remove('hidden'); });
+    feeds.forEach(function(f){ f.classList.remove('hidden'); });
+    cats.forEach(function(c){ c.classList.remove('hidden'); });
+    noResult.classList.remove('show');
+    noResult.textContent = '';
+  }
+
+  function run(){
+    var kw = input.value.trim().toLowerCase();
+    if (!kw) { reset(); return; }
+    var hit = 0;
+
+    cards.forEach(function(c){
+      var t = c.textContent.toLowerCase();
+      var ok = t.indexOf(kw) !== -1;
+      c.classList.toggle('hidden', !ok);
+      if (ok) hit++;
+    });
+
+    feeds.forEach(function(f){
+      var ok = f.textContent.toLowerCase().indexOf(kw) !== -1;
+      f.classList.toggle('hidden', !ok);
+      if (ok) hit++;
+    });
+
+    cats.forEach(function(c){
+      var ok = c.textContent.toLowerCase().indexOf(kw) !== -1;
+      c.classList.toggle('hidden', !ok);
+      if (ok) hit++;
+    });
+
+    if (hit === 0) {
+      noResult.textContent = '没有找到与「' + input.value.trim() + '」匹配的条目。可以尝试：修复、胶片、场刊、县城、纪录、短片。';
+      noResult.classList.add('show');
+    } else {
+      noResult.classList.remove('show');
+      noResult.textContent = '';
+    }
+  }
+
+  var timer = null;
+  input.addEventListener('input', function(){
+    clearTimeout(timer);
+    timer = setTimeout(run, 180);
+  });
+})();
+</script>
+
+</body>
+  </html>
